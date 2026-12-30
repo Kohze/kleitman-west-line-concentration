@@ -1,0 +1,647 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={Concentration on lines near complete Johnson families}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Concentration on lines}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}Concentration on lines near complete Johnson families}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{abstract}
+We study shifted optimal families of $r$-sets just above
+a complete family on $k$ letters. At a scale of order
+at least $k^j$ and less than order $k^{j+1}$, the
+first refinement specifies the smallest $r-j-1$
+letters and the largest one. For each fixed rank, all
+but boundedly many of its full cells lie on at most
+$j+3$ coordinate lines. This gives a bounded first
+frontier at every such scale and improves the exponent
+in a subexponential exact search. A comparison of
+two diagrams is obtained by transporting the exterior
+part of a sparse remainder intact up to a ground-size
+error. The cost of the other part follows from
+superadditivity and a full star.
+\end{abstract}
+
+\section{Statements}
+In $J(n,r)$ vertices are $r$-sets on $[n]$ and two words
+are adjacent when they differ by a single exchange.
+Let $M_r(n,m)$ be the largest induced edge count at
+size $m$ and call a family attaining it optimal. A
+shifted family is an ideal on increasing tuples in
+coordinatewise order. We call the maximal words and
+the minimal missing words its two frontiers.
+
+Fix $r$ and $2\le j\le r-2$. Let $n=k+d$,
+$d\ge1$, $k\to\infty$ and $\lim k/n\ge2^{-1/r}$.
+Suppose a shifted optimum $X$ contains $\binom{[k]}r$
+and has $y$ more words, where
+\[
+ y=\Omega(k^j),\qquad y=o(k^{j+1}).
+\]
+Put $A=r-j-1$. A cell specifies the first $A$ letters
+and the last letter by
+\[
+ x_i=i+v_i\quad(1\le i\le A),\qquad
+ x_r=k+1+z,\qquad
+ 0\le v_1\le\cdots\le v_A,\quad 0\le z<d .
+\]
+The remaining $j$ letters fill the intervening interval.
+We consider cells of positive capacity. Write $a=v_A$.
+An $a$ line varies just $a$ and a $z$ line varies
+just $z$, with all other indices fixed.
+
+\begin{theorem}\label{main}
+Except for $O_r(1)$ cells, the full exterior cells
+of $X$ are contained in at most $j+3$ lines of the
+two types above. One may use at most one $a$ line.
+The same conclusion holds for the whole-cell diagram
+in the first refinement of \cite{Search}.
+\end{theorem}
+
+Here the assertion about full exterior cells needs
+a convention on narrow cells. The diagram of
+\cite{Search} uses near cells, whose free interval
+has length $k+o(k)$. In fact no full exterior cell
+is far in this problem. If one is full, decreasing
+the specified letters fills preceding cells by
+shiftedness. To see the interval issue directly,
+a uniform middle set can be coupled to move down
+when either endpoint decreases, by the elementary
+coupling in \cite[Section 3]{Search}. Thus a
+positive-capacity full cell forces all preceding
+positive-capacity cells to be full. A fixed positive
+fraction of $k$ in either $a$ or $z$ would force
+$\Omega(k)$ cells of capacity $\Omega(k^j)$, a
+contradiction. The same argument bounds both
+indices by $O_r(1+y/k^j)$.
+
+\begin{corollary}\label{algorithm}
+For every fixed $r\ge4$ both frontiers of every
+shifted optimum in $J(n,r)$ are of size
+\[
+ O_r\big(n^{1-2/(r-1)!}\big).
+\]
+Consequently the entire isoperimetric function is
+computable for all sufficiently large $n$ in time
+$\exp(O_r(n^{1-2/(r-1)!}\log^2 n))$.
+\end{corollary}
+
+The corollary improves the general exponent of
+\cite{Lines}. In rank four the separate argument
+of \cite{Four} gives bounded frontiers through
+the remaining stages as well. Here we extend its
+first comparison to arbitrary ranks and scales.
+We do not claim an effective starting dimension.
+
+\section{Cell statistics and an elementary modulus}
+Write $S=k^j/j!$ and $w=k-A+z-a$. The capacity is
+$\binom wj$. By \cite[Sections 3--7]{Search} the
+rounded diagram $H$ is an ideal of $q=o(k)$ cells.
+If $F_H$ denotes the complete family on $[k]$ with
+these cells filled, we have one of the following
+descriptions after taking subsequences:
+\begin{enumerate}
+\item $X$ and $F_H$ are nested with signed difference
+$t=|X|-|F_H|=o(S)$.
+\item $X$ differs from a whole-cell ideal by an
+optimal shifted middle family on one addable cell,
+of interior limiting fraction. Use the diagram
+omitting this cell for $H$.
+\end{enumerate}
+The change of diagram in the second case is at most
+one cell. In the first case there are no other
+full exterior cells if the near cutoffs include the
+indices just bounded. Equivalently a full cell
+outside $H$ has capacity $(1+o(1))S$, too large
+for the error. Hence it suffices to study $H$.
+
+Use doubled edge counts and subtract a fixed charge
+$c_0$ per exterior word, where
+\[
+ c_0=2(k+1-r)+j(k-A-j).
+\]
+For a shifted word the ordinary edge contribution
+from decreasing exchanges is $\sum_i(x_i-i)$.
+In one cell with shifted middle family $Z$ it
+sums to
+\[
+ e(Z)+\left(k+1-r+\sum_{i<A}v_i+(j+1)a+z\right)|Z| .
+\]
+Consequently the centered score above the complete
+family for whole cells is
+\begin{equation}\label{whole}
+ \sum_{(v,z)\in H}
+ \left((j+2)(a+z)+2\sum_{i<A}v_i\right)\binom wj.
+\end{equation}
+
+For $0\le x\le\binom wj$ put
+$b_j(w,x)=j(w-j)x-2M_j(w,x)$.
+
+\begin{lemma}\label{lip}
+For $0\le s\le t\le\binom wj$,
+\[
+ |b_j(w,t)-b_j(w,s)|
+ \le (w-j)(t-s)+(j-1)(w-j)\binom{w-1}{j-1}.
+\]
+\end{lemma}
+\begin{proof}
+Write $m=t-s$ and $U=\binom{w-1}{j-1}$.
+Ordinary superadditivity holds for induced edge
+maxima in a vertex-transitive graph. For a fixed
+total size at most the graph order, permute the
+smaller family by an automorphism so it has a
+vertex outside the larger one. Taking union and
+intersection preserves the total size, does not
+decrease the sum of edge counts and strictly
+decreases the smaller size. Iterate. A full star
+has $U$ words and internal degree $(j-1)(w-j)$.
+Thus
+\[
+ 2M_j(w,m)\ge \lfloor m/U\rfloor (j-1)(w-j)U .
+\]
+Superadditivity at $s$ and at the complementary
+size $\binom wj-t$, with regularity, gives
+\[
+ 2M_j(w,m)\le 2M_j(w,t)-2M_j(w,s)
+ \le 2j(w-j)m-2M_j(w,m).
+\]
+Combine the bounds.
+\end{proof}
+
+Also, if two ground sizes are $k+O(q+1)$ and the
+same $x$ is feasible on both, the values of $M_j$
+differ by $O_r((q+1)x)$. Delete the necessary letters
+uniformly at random on the larger ground, losing
+$O_r((q+1)x/k)$ words in expectation and $O_r(k)$
+edges per lost word. Fill to size $x$ on the smaller
+ground. We will apply these estimates at a whole-cell
+cost scale $S$.
+
+\section{Removing finitely many prefixes}
+A useful extra freedom is to discard all exterior words
+whose low tuple $v$ lies in a fixed finite ideal $E$
+of weakly increasing $A$-tuples. We permit $E$ empty.
+Retain all inner words. In this section and the next
+two, $H$ and $q$ refer to the remaining diagram and
+its size. A competitor is required to avoid the
+discarded exterior prefixes. Use the induced order
+outside $E$. We may take subsequences with $E$ fixed
+whenever the number of its elements is bounded,
+since a bounded ideal uses bounded coordinates.
+
+Three observations justify this operation.
+\begin{enumerate}
+\item In the retained problem the original family
+is optimal against other extensions avoiding $E$
+up to $O_{r,E}((q+1)S)$ edges. Keep the discarded
+words unchanged. Each retained exterior word has
+only $O_{r,E}(1)$ contacts with discarded exterior
+words, since a move into a preceding prefix must
+add a letter among a bounded initial interval. Indeed
+any increasing exchange cannot enter the ideal of
+discarded prefixes, and a decreasing exchange must
+put the new letter into the first $A$ slots. The
+common inner family needs no change.
+\item The formulas obtained by summing decreasing
+exchanges in any retained ideal have the same total
+error bound. The only possible overcount is a move
+to a discarded prefix. In particular \eqref{whole}
+is valid to this accuracy. A single partial cell is
+retained or disappears as a whole, and a nested
+error stays nested with absolute size $o(S)$.
+\item Indices in a retained ideal of size $q$ are
+$O_E(q+1)$. Indeed the first $q+|E|+1$ values of
+$a$ on the bottom $a$ line cannot all be present
+or discarded, and the $z$ index of an occupied
+tuple is below $q$. Counting the triangle below
+the last two low indices at $z=0$ gives
+$v_{A-1}=O_E(\sqrt{q+1})$ when $A\ge2$.
+To count that triangle, take the first $A-2$
+indices zero and the last two between zero and
+$v_{A-1}$ in increasing weak order, losing at most
+$|E|$ points. All these points are feasible.
+\end{enumerate}
+Hereafter omit the subscripts on constants. Assume
+$q\to\infty$ when proving concentration.
+
+Put $P=\sum_H a$, $Q=\sum_H z$,
+$I=\sum_H\sum_{i<A}v_i$ and $D=Q-P$. Thus
+$I=O(q^{3/2})$. For a retained diagram $H'$ of
+the same size let $\Delta$ be new minus old,
+$l=|H'\setminus H|$ and $u$ the change in total
+capacity. The binomial polynomial and \eqref{whole}
+give, with $A_H$ denoting its displayed sum,
+\begin{align}
+ u&=(jS/k)\Delta D+O(S q^2 l/k^2),\label{volume}\\
+ \Delta A_H&=S\big((j+2)\Delta(P+Q)+2\Delta I\big)
+                 +O(S q^2 l/k).\label{weights}
+\end{align}
+Only changed cells enter the errors.
+
+\begin{lemma}\label{compare}
+For every such competitor,
+\begin{equation}\label{comparison}
+ (j+2)\Delta(P+Q)+2\Delta I
+ \le (j+o(1))|\Delta D|+O(q+q^2 l/k).
+\end{equation}
+\end{lemma}
+
+\section{Proof of the comparison}
+It suffices by \eqref{volume} and \eqref{weights} to
+prove $\Delta A_H\le(1+o(1))k|u|+O(q S)$.
+We measure the cost of adjusting the new diagram to
+the original family size.
+
+\paragraph{Interior residual or large displacement.}
+The centered contribution of a shifted optimal
+partial cell at size $x$ is
+$-b_j(w,x)+O(qx)$ by the cell formula. Deleting
+a terminal segment selected by reversed complementation
+gives the same bound at deletion size $x$, since the
+boundary is symmetric. If the original cell has
+interior limiting density, reproduce its size on
+an addable cell of $H'$. This costs $O(q S)$ by the
+ground comparison. Now grow or shrink by $|u|$,
+using optimal middle families at each endpoint.
+One can finish or empty the present cell, then use
+whole cells in order and at most one more partial cell.
+For growth one can always extend the bottom $a$
+line starting at the first tuple outside $E$ on that
+line. Deletion uses maximal cells. The total number
+of cells involved is $O(1+|u|/S)$ and all indices
+remain $O(q)$ since $|u|=O(Sq^2/k)=o(q S)$.
+For a change of $m$ words in one cell, Lemma~\ref{lip}
+bounds the loss by $(k+O(q))m+O(S)$ including
+the linear coefficient in \eqref{whole}. Summing
+gives the required bound. If $|t|=o(S)$ and
+$|u|=\Omega(S)$, ignore the initial error at cost
+$O(k|t|)=o(k|u|)$ by the degree bound and use
+this same argument starting at zero residual.
+
+\paragraph{Small holes.}
+Now $|t|+|u|=o(S)$. Let $W$ be one plus the largest
+$z$ in $H$. For deletion of $h=o(S)$ exterior words
+from $F_H$, each word initially has at least
+$(j+1)k-O(q)$ neighbors in the base: $j(w-j)$
+within its cell and at least $k-O(q)$ from changing
+the last letter to a missing inner letter larger
+than the last low one. The latter exchanges either
+enter the complete family or an earlier cell of
+the same prefix. The holes are supported on
+$[k+W]$, so their edge count is at most
+$M_j(k+W-r+j,h)$ by \cite[Theorem 1]{Sparse}.
+Their centered contribution is therefore at most
+\[
+ -jkh+2M_j(k,h)+O(q S)=-b_j(k,h)+O(q S).
+\]
+On the new diagram, a single removable cell attains
+this expression to the stated error. For additions
+of $o(S)$ words an addable cell likewise attains
+the negative boundary at the given size to that
+accuracy. The function $-b_j(k,|x|)$ on signed
+sizes changes by at most $k$ times the distance
+plus $O(S)$ by Lemma~\ref{lip}, including across
+zero. This proves the desired comparison if the
+original residual is nonpositive.
+
+\paragraph{Transporting additions.}
+Suppose $t>0$. Split the original addition into
+$s$ words on $[k+W]$ and $b$ words extending above
+$k+W$. Thus $s+b=t=o(S)$. A word of the first
+part has at most $k+O(q)$ contacts in $F_H$.
+Indeed a change preserving the last letter without
+introducing a new low letter cannot enter an
+occupied prefix, and only $O(q)$ low labels are
+recorded in occupied prefixes. More explicitly,
+if an exchange removes an unrecorded middle letter
+and leaves all specified letters unchanged, it
+does not enter $F_H$. In a decreasing exchange
+which changes the low prefix the inserted letter
+must belong to the new prefix. Increasing exchanges
+into the excluded prefixes are not counted, and
+an increasing exchange into a retained cell is
+impossible from a retained missing word.
+The first part has at most $M_j(k+W-r+j,s)$
+internal edges by sparse rank reduction.
+
+For the other $b$ words count all contacts with
+the complete family on $[k+W]$, which also covers
+all edges between the two parts. Denote by $P(b)$
+the maximum internal edges among $b$ words exterior
+to $[k+W]$ on the original ground, less $k+W-r+1$
+per word using at least two exterior letters.
+Take $P(0)=0$. Thus the total centered contribution
+above the old base is at most
+\begin{equation}\label{split}
+ -b_j(k,s)+2P(b)-jkb+O(q S).
+\end{equation}
+We will preserve the second part with the \emph{same}
+$b$ even when $t-u$ is negative. No formula for
+$P$ is required.
+
+Choose $L=O(q)$ larger than every low letter used
+in $H'$ and a chosen addable cell at $z=0$ on
+the bottom $a$ line, and larger than all low
+letters present in $E$. From a maximizer for $P(b)$
+delete $W+L$ randomly chosen inner letters from
+$[k+W]$. Some choice loses only $O(qb/k)$ words.
+Map the remaining inner ground to $[L+1,k]$
+and the exterior labels into $[k+2,k+d]$. This
+is possible since $W\ge1$. Refill to $b$ words
+arbitrarily on these two sets with at least one of
+the latter letters in each word. If $b>0$ there
+is at least one such label and even a single label
+permits $\Omega(k^{r-1})$ words, more than enough.
+These words miss every occupied exterior cell of
+$H'$ and every discarded prefix. Each retained
+single-exterior word has $k-r+1$ contacts into
+the complete family. The change in these contact
+counts and the loss of edges at deleted words
+cost only $O(qb)$, since the maximum degree is
+$O(k)$. This realizes the second part of
+\eqref{split} to the stated accuracy.
+
+The remaining required change is $s-u$. If it is
+nonnegative, realize it in the chosen addable cell.
+Its last letter is $k+1$, so it is disjoint from
+the transported words. If negative, use a deletion
+in a removable cell. Each transported word has at
+most $rL$ contacts with these holes since it must
+acquire one of the first $L$ letters. Thus the
+cost of this interaction is $O(qb)$ even for
+simultaneous additions and deletions. The first
+part of \eqref{split} can be replaced by
+$-b_j(k,|s-u|)$ at the stated error. Lemma~\ref{lip}
+bounds the change by $k|u|+O(S)$. This proves
+Lemma~\ref{compare}.
+
+\section{Concentration}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First work with $E$ empty and $q\to\infty$.
+Order the lengths of $z$ lines decreasingly and
+divide by $q$, taking coordinatewise limits $(p_i)$.
+Do the same for $a$ lines to obtain $(b_i)$.
+Let $\rho=\lim\min(1,d/q)$. We have
+\begin{equation}\label{mom}
+ \sum p_i+\sum b_i\le1,\qquad
+ \lim 2Q/q^2=\sum p_i^2,\quad
+ \lim 2P/q^2=\sum b_i^2 .
+\end{equation}
+Indeed finitely many lines of different types meet
+at only boundedly many points. The indices on a
+$z$ line start at zero. On an $a$ line they start
+at $v_{A-1}$, or zero when $A=1$. The sum of offsets
+is $O(q^{3/2})$. The tails of the squared normalized
+lengths are bounded by the largest omitted length
+in normalized units. With a fixed discarded $E$
+the same argument applies, adding at most $|E|$
+to each starting offset.
+
+If $\rho>0$, set $v=\sum_i p_i$ and pack mass $v$
+into parts of size $\rho$ and at most one smaller
+part, putting mass $1-v$ on a single $a$ line.
+These limits are feasible using the plane
+$v_1=\cdots=v_{A-1}=0$. On that plane fill $z$
+lines in order of increasing $a$, stopping with
+a possibly shorter one after $\lfloor vq\rfloor$
+cells, then extend the bottom $a$ line. All
+predecessors are present. At $\rho=0$ simply use a
+single $a$ line. Neither limiting square sum in
+\eqref{mom} decreases. Indeed a sum of squares is
+maximized by the indicated packing, by transferring
+mass toward larger parts within the cap. A strict
+inequality holds if there are two positive parts
+strictly below the cap. This argument also applies
+to a summable infinite list by truncation. Since
+$\Delta I=o(q^2)$ and $q^3/k=o(q^2)$,
+\eqref{comparison} excludes a strict increase in
+either moment with no decrease in the other.
+Thus the $z$ lengths have exactly the limiting
+packing just described, and one $a$ line carries
+all the remaining mass in the limit.
+
+There are at most $j+1$ positive $p_i$. To see this,
+put $p=\sum p_i^2$ and $b=(1-v)^2$. Comparison
+with a pure $a$ line in \eqref{comparison} gives
+\[
+ (j+2)(1-b-p)\le j(1-b+p),
+ \qquad 1-b\le (j+1)p .
+\]
+If $v>0$ then $p\le \rho v$ implies
+$\rho\ge(2-v)/(j+1)\ge1/(j+1)$.
+The packing therefore uses at most $j+1$ parts.
+
+Remove these positive-limit $z$ lines by discarding
+their low prefixes. They form an ideal since line
+lengths are nonincreasing under decreasing a low
+tuple. More formally, if there are $s>0$ positive
+limits then the $s$ longest lines are separated
+from the others by order $q$ eventually, so their
+prefixes form an ideal of size $s$. Pass to a
+subsequence with this ideal $E$ fixed. Use $q$
+from now on for the remaining size. If it is
+bounded we are done. Otherwise there are two cases.
+If the original remaining proportion was positive,
+one $a$ line has length $q-o(q)$. If that proportion
+was zero, the original cap was a positive fraction
+of the original size, so $d\ge q$ eventually.
+Apply the square-sum comparison to the remaining
+diagram by Lemma~\ref{compare}. The entire plane
+used above is available starting at the first
+$a$ not discarded on it. Since the cap now admits
+a line of length $q$, at most one $z$ line and
+one $a$ line together contain $q-o(q)$ cells.
+
+We show that the number $D_*$ of exceptions to
+these one or two lines is bounded. Keep only the
+lines of positive limiting proportions in the
+remaining diagram. Their union is a retained ideal.
+Here are the details. A long $z$ line with a strictly
+smaller retained prefix would force a second $z$
+line at least as long. A long $a$ line must be at
+$z=0$, since otherwise a preceding parallel line
+would have at least its length. Also it has
+$v_1=\cdots=v_{A-1}=0$: reducing these indices
+to zero produces a parallel line losing at most
+$|E|$ points. Thus it too is an ideal outside $E$.
+The low tuple of a long $z$ line has bounded
+indices since it is minimal outside the fixed
+ideal $E$. Each such line is unique in its direction.
+
+Move the $D_*=o(q)$ remaining cells to the end of
+the long $a$ line if present, otherwise to the long
+$z$ line. In the latter case the cap permits this.
+Every off-line cell has both $a,z=O(D_*+1)$.
+For the $z$ bound follow its own $z$ line, which
+meets the long perpendicular line at most once.
+For $a$ also note that directing its low prefix
+down to the zero prefix at fixed $a,z$ may put
+it on the long $a$ line. Instead follow its
+\emph{own} parallel $a$ line. At most one point
+there lies on a long $z$ line, and its starting
+offset is at most $v_{A-1}+|E|$, taking
+$v_{A-1}=0$ at $A=1$. When $A\ge2$ the triangle
+below $v_{A-1}$ at $z=0$ has at most $D_*$
+off-line points and at most $O(v_{A-1}+1)$
+points on the long lines and in $E$. Hence
+$v_{A-1}=O(\sqrt{D_*+1})$, giving the bound.
+
+The moment in the chosen direction thus rises by
+at least $c qD_*$ for some $c>0$ when $D_*>0$.
+The other moment and $I$ each change by at most
+$O(D_*^2+D_*)$. With $l=D_*$, the difference
+between coefficients $j+2$ and $j$ in
+\eqref{comparison} yields
+\[
+ qD_*=O(q+D_*^2+D_*+q^2D_*/k).
+\]
+Since $D_*=o(q)$ and $q=o(k)$ this forces
+$D_*=O(1)$. Adding back the discarded lines gives
+the stated count. The argument is uniform in
+the sequential sense: an unbounded minimum number
+of exceptions would admit a sequence tending to
+infinity and contradict the subsequence just obtained.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{algorithm}]
+The diagram in Theorem~\ref{main} has bounded
+frontiers: each line is a chain, and its immediate
+predecessors or successors in one direction are
+also covered by a chain. All possible new frontier
+words are among the changes and their immediate
+neighbors in the tuple order. Apply this to
+the initial complete base lifted to the specified
+positions. Passing to more specified positions by
+inverse image costs nothing in the two counts,
+by monotone least and greatest extensions
+\cite[Section 2]{Search}.
+
+Repeat the induction of \cite[Section 3]{Lines},
+using rank two and rank three as bounded starting
+points \cite{Triples}. At an upper binomial endpoint,
+one must also account for the orientation in which
+the complete family on $k+1$ letters contains the
+given family. Restrict, complement and reverse there.
+The new size is $o(k^{r-1})$. By \cite[Theorem 1]{Common}
+a shifted optimum at these sizes has a common first
+letter, apart from the exceptional cases with no
+common letter. The latter consist of a complete
+star on fixed letters plus at most $r$ words.
+When its size tends to infinity the fixed letters
+are first by their frequencies, and otherwise
+the conclusion is immediate. Thus at this endpoint
+we can use rank induction or a bounded frontier.
+An interior partial link also uses rank induction.
+
+At a lower endpoint the initial base has one
+specified position. A step at tuple length $\ell$
+would ordinarily divide the exponent saving
+$\gamma$ in $O(n^{1-\gamma})$ by $\ell$, by
+\cite[Lemma 3]{Search}. The first possible factor
+two is unnecessary by Theorem~\ref{main} with
+$j=r-2$. If the first step skips that length
+there is no such factor either. All remaining
+nontrivial factors form a subsequence of
+$3,4,\ldots,r-1$ since the final clique changes
+either frontier by a bounded amount \cite{Lines}.
+An additional partial cell costs the frontier of
+its lower-rank optimizer and a bounded change of
+the enclosing ideals. This proves the claimed
+saving $2/(r-1)!$. In the antichain algorithm of
+\cite[Section 1]{Search} take cutoff
+$\lceil n^{1-2/(r-1)!}\rceil\lceil\log_2(n+1)\rceil$.
+The logarithm absorbs the unknown constant
+eventually, giving the time bound.
+\end{proof}
+
+\section{Checks}
+The script \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/checks/line_comparisons.py}{\texttt{line\_comparisons.py}} checks the two
+superadditivity inequalities and the star bound for
+every pair of distinct sizes in the supplied table
+on $4\le w\le13$, $2\le j\le\lfloor w/2\rfloor$.
+There are 30 graphs and 3,749,887 pairs. Using the
+remainder of $t-s$ modulo the full star size in
+place of the last binomial factor of Lemma~\ref{lip}
+gives equality 120 times. These checks use previously
+computed maxima and do not reprove their optimality.
+
+At ranks four through eight the same script constructs
+720 small diagram examples and 1,440 versions with
+initial prefixes removed. It counts edges by the
+multiplicities of the $(r-1)$-sets and adds contacts
+with the complete family separately. All full scores
+agreed and all discarded-prefix errors satisfied the
+stated type of bound. The file
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/lean/LineComparisons.lean}{\texttt{LineComparisons.lean}} checks algebraic and
+inductive steps of the modulus argument, score
+identities and the limiting packing inequalities.
+The comparisons of arbitrary families and the
+structural limits are paper arguments.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{Lines} R. Gounder and S. Schmidt, \emph{Optimal clique
+extensions in Johnson graphs}, companion preprint, 30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{Bounded frontiers
+for optimal triple systems}, companion preprint, 30 December 2026.
+\bibitem{Four} R. Gounder and S. Schmidt, \emph{Bounded frontiers
+at rank four}, companion preprint, 30 December 2026.
+\bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
+algorithm for the Kleitman--West problem}, companion preprint,
+30 December 2026.
+\bibitem{Common} R. Gounder and S. Schmidt, \emph{Common elements
+in optimal Johnson families}, companion preprint, 30 December 2026.
+\bibitem{Sparse} R. Gounder and S. Schmidt, \emph{Exact rank reduction
+for sparse Johnson families}, companion preprint, 30 December 2026.
+\end{thebibliography}
+\end{document}

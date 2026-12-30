@@ -1,0 +1,21 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+2a2c3dc46ac24a2143b95c5732b1af7e2120d00c9f55e41c4fe2ddb6bc8c5a9e  LineComparisons.lean
+'LineComparisons.monotoneDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.starLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.residualHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.residualSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.fixedExterior' depends on axioms: [propext]
+'LineComparisons.transportLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.squarePacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.limitingPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.pureBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LineComparisons.finalGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.LineComparisons
+Exit status 0

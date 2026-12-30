@@ -1,0 +1,12 @@
+{
+  "modulus": {
+    "graphs": 30,
+    "pairs": 3749887,
+    "sharpRemainderEqualities": 120
+  },
+  "diagrams": {
+    "whole": 720,
+    "discarded": 1440,
+    "exteriorWords": 289311
+  }
+}
