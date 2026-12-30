@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Concentration on lines}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \newcommand{\HH}{\mathcal H}
@@ -594,7 +594,7 @@ eventually, giving the time bound.
 \end{proof}
 
 \section{Checks}
-The script \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/checks/line_comparisons.py}{\texttt{line\_comparisons.py}} checks the two
+The script \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/checks/line_comparisons.py}{\texttt{line\_comparisons.py}} checks the two
 superadditivity inequalities and the star bound for
 every pair of distinct sizes in the supplied table
 on $4\le w\le13$, $2\le j\le\lfloor w/2\rfloor$.
@@ -611,7 +611,7 @@ multiplicities of the $(r-1)$-sets and adds contacts
 with the complete family separately. All full scores
 agreed and all discarded-prefix errors satisfied the
 stated type of bound. The file
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/lean/LineComparisons.lean}{\texttt{LineComparisons.lean}} checks algebraic and
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/lean/LineComparisons.lean}{\texttt{LineComparisons.lean}} checks algebraic and
 inductive steps of the modulus argument, score
 identities and the limiting packing inequalities.
 The comparisons of arbitrary families and the
@@ -620,10 +620,10 @@ structural limits are paper arguments.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -631,17 +631,16 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 
 \begin{thebibliography}{9}
 \bibitem{Lines} R. Gounder and S. Schmidt, \emph{Optimal clique
-extensions in Johnson graphs}, companion preprint, 30 December 2026.
+extensions in Johnson graphs}, \href{https://github.com/Kohze/kleitman-west-clique-extensions/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Triples} R. Gounder and S. Schmidt, \emph{Bounded frontiers
-for optimal triple systems}, companion preprint, 30 December 2026.
+for optimal triple systems}, \href{https://github.com/Kohze/kleitman-west-bounded-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Four} R. Gounder and S. Schmidt, \emph{Bounded frontiers
-at rank four}, companion preprint, 30 December 2026.
+at rank four}, \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
-algorithm for the Kleitman--West problem}, companion preprint,
-30 December 2026.
+algorithm for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Common} R. Gounder and S. Schmidt, \emph{Common elements
-in optimal Johnson families}, companion preprint, 30 December 2026.
+in optimal Johnson families}, \href{https://github.com/Kohze/kleitman-west-common-elements/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Sparse} R. Gounder and S. Schmidt, \emph{Exact rank reduction
-for sparse Johnson families}, companion preprint, 30 December 2026.
+for sparse Johnson families}, \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \end{thebibliography}
 \end{document}

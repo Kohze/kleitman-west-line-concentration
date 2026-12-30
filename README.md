@@ -1,21 +1,25 @@
 # Concentration on lines near complete Johnson families
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.0.0](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families-source.zip)
 
 At every fixed rank the first diagram near a complete family is covered up to a bounded error by a bounded number of coordinate lines.
 
 This is an asymptotic result about shifted optimizers under the stated complete-family hypothesis. The search guarantee has no effective starting dimension.
 
+## Changes in v1.1.0
+
+Pins the papers used in the first refinement to their revised editions. [Previous edition](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0).
+
 ## Formal checks
 
 The checks cover the induction for full stars, score identities and the limiting packing inequalities. Structural limits and the exterior comparison are on paper.
 
-[LineComparisons.lean](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/lean/LineComparisons.lean) (15)
+[LineComparisons.lean](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/lean/LineComparisons.lean) (15)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/evidence/lean.txt) records 15 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/lean.txt) records 15 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
 
 ## Reproduce the checks
 

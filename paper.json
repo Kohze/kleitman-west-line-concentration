@@ -27,21 +27,21 @@
   "pages": 7,
   "pdf": {
     "path": "Concentration-on-Lines-Near-Complete-Johnson-Families.pdf",
-    "sha256": "2cd9cc5547d50234682ea51b159f83135802a1900c11a9920e57b423494d5278",
-    "bytes": 234071
+    "sha256": "13b81fee3a1caac9c88e4b19232b3ca08aeea1479b01223f4022e3ccfef86628",
+    "bytes": 235839
   },
   "tex": {
     "path": "Concentration-on-Lines-Near-Complete-Johnson-Families.tex",
-    "sha256": "6810594ed971fc2d935572caa8da1d88105f50ec366a357b9cee2f2524202f17",
-    "bytes": 27156
+    "sha256": "e02dd214d970abdd2f1cfe5513a957dc90a0ef5bd2cc258d68df77e52b35edc5",
+    "bytes": 27685
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.0.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex",
   "repository": "https://github.com/Kohze/kleitman-west-line-concentration",
-  "source_directory": "https://github.com/Kohze/kleitman-west-line-concentration/tree/v1.0.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-line-concentration/tree/v1.1.0/",
   "citation": "Concentration-on-Lines-Near-Complete-Johnson-Families.bib",
-  "release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0",
-  "version": "v1.0.0",
+  "release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0",
+  "version": "v1.1.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
@@ -50,14 +50,16 @@
     "LineComparisons": 15
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/lean/LineComparisons.lean"
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/lean/LineComparisons.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/checks/line_comparisons.py"
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/checks/line_comparisons.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/evidence/lean.txt",
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/evidence/line-comparisons.json",
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.0.0/evidence/maxima_through_13.csv"
-  ]
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/line-comparisons.json",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/maxima_through_13.csv"
+  ],
+  "changes": "Pins the papers used in the first refinement to their revised editions.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0"
 }
