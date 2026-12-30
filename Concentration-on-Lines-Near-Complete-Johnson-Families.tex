@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}Concentration on lines}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.2.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.2.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \newcommand{\HH}{\mathcal H}
@@ -52,12 +52,14 @@ at least $k^j$ and less than order $k^{j+1}$, the
 first refinement specifies the smallest $r-j-1$
 letters and the largest one. For each fixed rank, all
 but boundedly many of its full cells lie on at most
-$j+3$ coordinate lines. This gives a bounded first
+$j+2$ coordinate lines. We show that the last line can be
+needed only in a specific range above $jd$ cells, with
+$d=n-k$. This gives a bounded first
 frontier at every such scale and improves the exponent
 in a subexponential exact search. A comparison of
-two diagrams is obtained by transporting the exterior
-part of a sparse remainder intact up to a ground-size
-error. The cost of the other part follows from
+two diagrams keeps the distant part of a sparse
+remainder in place. A direct count bounds the lost
+exchanges. The nearby part is controlled by
 superadditivity and a full star.
 \end{abstract}
 
@@ -91,7 +93,7 @@ just $z$, with all other indices fixed.
 
 \begin{theorem}\label{main}
 Except for $O_r(1)$ cells, the full exterior cells
-of $X$ are contained in at most $j+3$ lines of the
+of $X$ are contained in at most $j+2$ lines of the
 two types above. One may use at most one $a$ line.
 The same conclusion holds for the whole-cell diagram
 in the first refinement of \cite{Search}.
@@ -113,6 +115,28 @@ fraction of $k$ in either $a$ or $z$ would force
 $\Omega(k)$ cells of capacity $\Omega(k^j)$, a
 contradiction. The same argument bounds both
 indices by $O_r(1+y/k^j)$.
+
+\begin{theorem}\label{narrow}
+Write $q$ for the number of full exterior cells. Suppose
+the least number missed by any $j+1$ lines of the two
+types tends to infinity. Then necessarily
+\[
+ q^2=O(k),\qquad q-jd\longrightarrow\infty,\qquad
+ q-jd\le(\theta_j+o(1))d,
+ \qquad \theta_j=\frac{\sqrt{j+2}}{\sqrt{j+2}+2}.
+\]
+There are $j$ lines in direction $z$ of length $d-O(1)$.
+After removing these, the remaining $D=q-jd+O(1)$
+cells lie on one $a$ line and one $z$ line up to
+$O(1)$ exceptions. Each line contains between
+$(2/(j+2)-o(1))D$ and $(j/(j+2)+o(1))D$ remaining cells.
+In particular for $j=2$ these two lengths are asymptotic
+to $D/2$.
+\end{theorem}
+
+For example, if $q\le jd$ or $q^2/k\to\infty$, then
+$j+1$ lines miss only a bounded number of cells. We
+do not know whether the extra line is ever necessary.
 
 \begin{corollary}\label{algorithm}
 For every fixed $r\ge4$ both frontiers of every
@@ -216,52 +240,30 @@ edges per lost word. Fill to size $x$ on the smaller
 ground. We will apply these estimates at a whole-cell
 cost scale $S$.
 
-\section{Removing finitely many prefixes}
-A useful extra freedom is to discard all exterior words
-whose low tuple $v$ lies in a fixed finite ideal $E$
-of weakly increasing $A$-tuples. We permit $E$ empty.
-Retain all inner words. In this section and the next
-two, $H$ and $q$ refer to the remaining diagram and
-its size. A competitor is required to avoid the
-discarded exterior prefixes. Use the induced order
-outside $E$. We may take subsequences with $E$ fixed
-whenever the number of its elements is bounded,
-since a bounded ideal uses bounded coordinates.
+\section{A comparison with fixed prefixes}
 
-Three observations justify this operation.
-\begin{enumerate}
-\item In the retained problem the original family
-is optimal against other extensions avoiding $E$
-up to $O_{r,E}((q+1)S)$ edges. Keep the discarded
-words unchanged. Each retained exterior word has
-only $O_{r,E}(1)$ contacts with discarded exterior
-words, since a move into a preceding prefix must
-add a letter among a bounded initial interval. Indeed
-any increasing exchange cannot enter the ideal of
-discarded prefixes, and a decreasing exchange must
-put the new letter into the first $A$ slots. The
-common inner family needs no change.
-\item The formulas obtained by summing decreasing
-exchanges in any retained ideal have the same total
-error bound. The only possible overcount is a move
-to a discarded prefix. In particular \eqref{whole}
-is valid to this accuracy. A single partial cell is
-retained or disappears as a whole, and a nested
-error stays nested with absolute size $o(S)$.
-\item Indices in a retained ideal of size $q$ are
-$O_E(q+1)$. Indeed the first $q+|E|+1$ values of
-$a$ on the bottom $a$ line cannot all be present
-or discarded, and the $z$ index of an occupied
-tuple is below $q$. Counting the triangle below
-the last two low indices at $z=0$ gives
+We may keep whole $z$ lines of the original diagram
+fixed, with low prefixes forming an ideal $E$ of
+bounded size. Each fixed line is nonempty. Allow
+$E$ empty. From here on let $H,q$ denote the
+remaining diagram and its size, outside $E$.
+Whenever we compare to $H'$ of the same size,
+require that adjoining the fixed lines gives an
+ideal. The complete inner family is unchanged.
+The fixed lines can be much longer than $q$.
+
+All indices in either remaining diagram are
+$O_E(q+1)$. Indeed a path along the bottom $a$
+line to an occupied $a$ meets at most $|E|$ fixed
+points, and a $z$ line outside $E$ has length at
+most $q$. Counting the triangle below the last
+two low indices at $z=0$ gives
 $v_{A-1}=O_E(\sqrt{q+1})$ when $A\ge2$.
-To count that triangle, take the first $A-2$
-indices zero and the last two between zero and
-$v_{A-1}$ in increasing weak order, losing at most
-$|E|$ points. All these points are feasible.
-\end{enumerate}
-Hereafter omit the subscripts on constants. Assume
-$q\to\infty$ when proving concentration.
+Take the first $A-2$ indices zero and the last
+two between zero and $v_{A-1}$ in increasing weak
+order, losing at most $|E|$ points. All these points
+are feasible. We suppress subscripts on constants
+and consider $q\to\infty$.
 
 Put $P=\sum_H a$, $Q=\sum_H z$,
 $I=\sum_H\sum_{i<A}v_i$ and $D=Q-P$. Thus
@@ -281,138 +283,104 @@ Only changed cells enter the errors.
 For every such competitor,
 \begin{equation}\label{comparison}
  (j+2)\Delta(P+Q)+2\Delta I
- \le (j+o(1))|\Delta D|+O(q+q^2 l/k).
+ \le j|\Delta D|+O(q+q^2 l/k).
 \end{equation}
 \end{lemma}
 
-\section{Proof of the comparison}
-It suffices by \eqref{volume} and \eqref{weights} to
-prove $\Delta A_H\le(1+o(1))k|u|+O(q S)$.
-We measure the cost of adjusting the new diagram to
-the original family size.
+\begin{proof}
+Let $G,G'$ denote the two whole-cell families,
+including the fixed lines. We will preserve most
+of the signed difference with $G$ unchanged.
+Take a box of radius $L=10(q+|E|+1)$ around the
+index with first letters $1,\ldots,A$ and last
+letter $k+1$, using absolute differences in the
+specified positions. A cell lies entirely inside
+or outside the box.
 
-\paragraph{Interior residual or large displacement.}
-The centered contribution of a shifted optimal
-partial cell at size $x$ is
-$-b_j(w,x)+O(qx)$ by the cell formula. Deleting
-a terminal segment selected by reversed complementation
-gives the same bound at deletion size $x$, since the
-boundary is symmetric. If the original cell has
-interior limiting density, reproduce its size on
-an addable cell of $H'$. This costs $O(q S)$ by the
-ground comparison. Now grow or shrink by $|u|$,
-using optimal middle families at each endpoint.
-One can finish or empty the present cell, then use
-whole cells in order and at most one more partial cell.
-For growth one can always extend the bottom $a$
-line starting at the first tuple outside $E$ on that
-line. Deletion uses maximal cells. The total number
-of cells involved is $O(1+|u|/S)$ and all indices
-remain $O(q)$ since $|u|=O(Sq^2/k)=o(q S)$.
-For a change of $m$ words in one cell, Lemma~\ref{lip}
-bounds the loss by $(k+O(q))m+O(S)$ including
-the linear coefficient in \eqref{whole}. Summing
-gives the required bound. If $|t|=o(S)$ and
-$|u|=\Omega(S)$, ignore the initial error at cost
-$O(k|t|)=o(k|u|)$ by the degree bound and use
-this same argument starting at zero residual.
+\paragraph{Counting lost exchanges.}
+Suppose $J\subseteq Z$ are shifted, $J$ is a
+whole-cell family, and $D_0$ consists of words
+of $Z\setminus J$ outside the box. We claim that
+only $O_r(L|D_0|)$ decreasing exchanges from $D_0$
+end inside the box. In fact the argument works
+with any number of specified positions at either
+end. Write one exchange as $y-\alpha+\beta=z$.
+If $\beta$ is specified in $z$, it has $O_r(L)$
+possible values. Otherwise increasing the middle
+letter $\beta$ of $z$ to $\alpha$ must put $\alpha$
+in a specified upper position, since the low
+positions cannot change and the indices differ.
+If no upper positions are specified this is impossible.
 
-\paragraph{Small holes.}
-Now $|t|+|u|=o(S)$. Let $W$ be one plus the largest
-$z$ in $H$. For deletion of $h=o(S)$ exterior words
-from $F_H$, each word initially has at least
-$(j+1)k-O(q)$ neighbors in the base: $j(w-j)$
-within its cell and at least $k-O(q)$ from changing
-the last letter to a missing inner letter larger
-than the last low one. The latter exchanges either
-enter the complete family or an earlier cell of
-the same prefix. The holes are supported on
-$[k+W]$, so their edge count is at most
-$M_j(k+W-r+j,h)$ by \cite[Theorem 1]{Sparse}.
-Their centered contribution is therefore at most
+Let $\gamma$ be the first specified upper letter
+in $z$, now the last middle letter in $y$. Then
+$\beta<\gamma<\alpha$. The word
+$y'=y-\gamma+\beta$ has the index of $y$ and is
+in $Z$ by shiftedness, hence in $D_0$. Record
+$y'$, the positions of $\alpha,\beta$ there and
+the value of $\gamma$, which has $2L+1$ possible
+values. These data recover the exchange. This
+proves the claim. By reversing labels it holds for
+upper ideals and increasing exchanges as well.
+
+\paragraph{Moving the nearby difference.}
+Let $s$ be the signed difference between $X$ and
+$G$ in the box. Nesting and the two alternatives
+of Section~2 give $|s|\le(1-\eta)S$ for some
+$\eta>0$ along the subsequence. Its contribution
+to the centered score by summing signed word
+weights is at most
 \[
- -jkh+2M_j(k,h)+O(q S)=-b_j(k,h)+O(q S).
+ -b_j(k,|s|)+O(qS).
 \]
-On the new diagram, a single removable cell attains
-this expression to the stated error. For additions
-of $o(S)$ words an addable cell likewise attains
-the negative boundary at the given size to that
-accuracy. The function $-b_j(k,|x|)$ on signed
-sizes changes by at most $k$ times the distance
-plus $O(S)$ by Lemma~\ref{lip}, including across
-zero. This proves the desired comparison if the
-original residual is nonpositive.
+Indeed in a box cell $w=k+O(q)$ and the cell
+formula gives at most $-b_j(w,x)+O(qx)$ at
+absolute change $x$. For holes use reflection of
+the middle interval and the reversed missing
+family. Apply the ground comparison of Section~2,
+then superadditivity to combine all the middle
+scores. Every size used fits on ground $k$ eventually.
 
-\paragraph{Transporting additions.}
-Suppose $t>0$. Split the original addition into
-$s$ words on $[k+W]$ and $b$ words extending above
-$k+W$. Thus $s+b=t=o(S)$. A word of the first
-part has at most $k+O(q)$ contacts in $F_H$.
-Indeed a change preserving the last letter without
-introducing a new low letter cannot enter an
-occupied prefix, and only $O(q)$ low labels are
-recorded in occupied prefixes. More explicitly,
-if an exchange removes an unrecorded middle letter
-and leaves all specified letters unchanged, it
-does not enter $F_H$. In a decreasing exchange
-which changes the low prefix the inserted letter
-must belong to the new prefix. Increasing exchanges
-into the excluded prefixes are not counted, and
-an increasing exchange into a retained cell is
-impossible from a retained missing word.
-The first part has at most $M_j(k+W-r+j,s)$
-internal edges by sparse rank reduction.
+Realize $s$ on $G'$ in a single cell, to this
+accuracy, by a shifted middle optimizer in the
+appropriate order. For additions extend the bottom
+$a$ line past the fixed prefixes on it. For deletions
+use a maximal remaining cell, which has no fixed
+successor since $E$ is an ideal. Now change the
+signed amount to $s-u$, passing through zero if
+needed. Extend in the same way, or remove cells
+in maximal order, taking whole cells and at most
+one partial cell at either endpoint. Choose optimal
+middle families at each endpoint independently.
+Since $|u|=O(Sq^2/k)=o(qS)$, there are enough
+cells, and all adjustments stay inside the box.
+By Lemma~\ref{lip} changing $d'$ words within
+one cell costs at most $(k+O(q))d'+O(S)$ in
+centered score. There are $O(1+|u|/S)$ affected
+cells. Thus the loss is at most
+$k|u|+O(qS+q|u|)$.
 
-For the other $b$ words count all contacts with
-the complete family on $[k+W]$, which also covers
-all edges between the two parts. Denote by $P(b)$
-the maximum internal edges among $b$ words exterior
-to $[k+W]$ on the original ground, less $k+W-r+1$
-per word using at least two exterior letters.
-Take $P(0)=0$. Thus the total centered contribution
-above the old base is at most
-\begin{equation}\label{split}
- -b_j(k,s)+2P(b)-jkb+O(q S).
-\end{equation}
-We will preserve the second part with the \emph{same}
-$b$ even when $t-u$ is negative. No formula for
-$P$ is required.
-
-Choose $L=O(q)$ larger than every low letter used
-in $H'$ and a chosen addable cell at $z=0$ on
-the bottom $a$ line, and larger than all low
-letters present in $E$. From a maximizer for $P(b)$
-delete $W+L$ randomly chosen inner letters from
-$[k+W]$. Some choice loses only $O(qb/k)$ words.
-Map the remaining inner ground to $[L+1,k]$
-and the exterior labels into $[k+2,k+d]$. This
-is possible since $W\ge1$. Refill to $b$ words
-arbitrarily on these two sets with at least one of
-the latter letters in each word. If $b>0$ there
-is at least one such label and even a single label
-permits $\Omega(k^{r-1})$ words, more than enough.
-These words miss every occupied exterior cell of
-$H'$ and every discarded prefix. Each retained
-single-exterior word has $k-r+1$ contacts into
-the complete family. The change in these contact
-counts and the loss of edges at deleted words
-cost only $O(qb)$, since the maximum degree is
-$O(k)$. This realizes the second part of
-\eqref{split} to the stated accuracy.
-
-The remaining required change is $s-u$. If it is
-nonnegative, realize it in the chosen addable cell.
-Its last letter is $k+1$, so it is disjoint from
-the transported words. If negative, use a deletion
-in a removable cell. Each transported word has at
-most $rL$ contacts with these holes since it must
-acquire one of the first $L$ letters. Thus the
-cost of this interaction is $O(qb)$ even for
-simultaneous additions and deletions. The first
-part of \eqref{split} can be replaced by
-$-b_j(k,|s-u|)$ at the stated error. Lemma~\ref{lip}
-bounds the change by $k|u|+O(S)$. This proves
-Lemma~\ref{compare}.
+Finally restore the original difference outside
+the box. For additions each decreasing exchange
+from this difference originally led into $X$.
+Those with targets outside the box still contribute,
+regardless of whether the final family is shifted.
+The claim with $(J,Z)=(G,X)$ bounds the loss by
+$O(qS)$. For holes apply the upper-ideal version
+to their family complements $(G^{\rm c},X^{\rm c})$.
+By regularity a centered score difference is
+preserved on complementing and replacing $c_0$
+by $2r(n-r)-c_0$, so this counts exactly the
+signed contributions for deletions. The final
+size is $|X|$. Optimality implies
+\[
+ \Delta A_H\le k|u|+O(qS+q|u|).
+\]
+Substitute \eqref{volume} and \eqref{weights} to
+obtain \eqref{comparison}. In particular
+$|\Delta D|=O(ql)$, so $q|u|/S=O(q^2l/k)$.
+No error in the coefficient $j$ is needed.
+\end{proof}
 
 \section{Concentration}
 \begin{proof}[Proof of Theorem~\ref{main}]
@@ -432,7 +400,7 @@ $z$ line start at zero. On an $a$ line they start
 at $v_{A-1}$, or zero when $A=1$. The sum of offsets
 is $O(q^{3/2})$. The tails of the squared normalized
 lengths are bounded by the largest omitted length
-in normalized units. With a fixed discarded $E$
+in normalized units. With fixed prefixes $E$
 the same argument applies, adding at most $|E|$
 to each starting offset.
 
@@ -470,8 +438,87 @@ If $v>0$ then $p\le \rho v$ implies
 $\rho\ge(2-v)/(j+1)\ge1/(j+1)$.
 The packing therefore uses at most $j+1$ parts.
 
-Remove these positive-limit $z$ lines by discarding
-their low prefixes. They form an ideal since line
+\paragraph{Saturation when $v=1$.}
+Suppose $m$ of the $p_i$ are positive and $v=1$.
+Write $w_1,\ldots,w_m$ for their lengths and
+$D_0=q-\sum_{i\le m} w_i=o(q)$. The corresponding
+prefixes form an ideal of size $m$ eventually, by
+the gap to the other lengths and monotonicity under
+decreasing a prefix. All their prefix coordinates
+are bounded. At any remaining cell, following the
+bottom $a$ line to its $a$ coordinate meets at
+most $m$ of these prefixes and at most $D_0$ other
+points. Also its $z$ coordinate is less than $D_0$.
+Consequently
+\begin{equation}\label{tails}
+ P+I=O_r(q+D_0^2).
+\end{equation}
+
+Set $t=\min(D_0,md-\sum_{i\le m}w_i)$. Delete
+$t$ remaining cells in maximal order. No cell on
+one of the $m$ lines can be a successor of a deleted
+cell. Add $t$ cells to the $m$ lines, increasing
+their lengths up to cap $d$ in a linear extension
+of the prefix ideal. At each step all strictly
+preceding prefixes of the line being increased
+are full up to $d$, so the result is an ideal.
+All intervals have positive capacity, since any
+new $z$ is at most $q$. As $w_m/q$ has positive
+limit, for some constant $c>0$ the changes satisfy
+\[
+ \Delta Q\ge cqt,\qquad
+ |\Delta P|+|\Delta I|=O((1+D_0)t).
+\]
+Indeed each added height is at least $w_m$ and
+each deleted one is less than $D_0$. Apply
+\eqref{comparison} with $l=t$, using
+$|\Delta Q-\Delta P|\le\Delta Q+|\Delta P|$.
+This gives
+\[
+ 2cqt\le O\big(q+(1+D_0)t+q^2t/k\big).
+\]
+Since $D_0=o(q)$ and $q=o(k)$, it follows that
+$t=O(1)$. In particular, if $D_0\to\infty$, all
+$m$ lines have length $d-O(1)$ and
+$D_0=q-md+O(1)$.
+
+Whenever there are at least two positive $p_i$ we have $q^2/k=O(1)$, even for $v<1$. Otherwise take a
+subsequence with $q^2/k\to\infty$ and compare with
+$q$ cells on the bottom $a$ line. By \eqref{weights}
+the centered score increases by
+\[
+ \left(\tfrac{j+2}{2}(1-\sum_i p_i^2)+o(1)\right)S q^2,
+\]
+with positive coefficient since at least two parts
+are positive. The old residual costs $O_r(kS)$ by
+the degree bound. By \eqref{volume} the new size
+needs adjustment by $O_r(S+Sq^2/k)=o(qS)$ words.
+Extend or shorten this same line, cutting at most
+one cell. Whole cells cost $O_r(q)$ per word by
+\eqref{whole} and the partial cell costs $O_r(kS)$.
+The total is $o(Sq^2)$, contradicting optimality.
+Thus the error $O(q+q^2l/k)$ in \eqref{comparison}
+is now $O(q)$ even for a complete rearrangement.
+
+\paragraph{When all $j+1$ places are used.}
+If $m=j+1$ and $v=1$, apply \eqref{comparison}
+to the pure $a$ line. Since $P\le\binom q2$
+(order cells by a linear extension), the absolute
+displacement is $\binom q2-P+Q$. Rearrangement gives
+\[
+ \binom q2\le P+I+(j+1)Q+O(q).
+\]
+But $2Q\le q(d-1)$ by the cap on every line.
+With $m=j+1$ this gives
+$q(q-md)\le O(q+D_0^2)$ by \eqref{tails}.
+If $D_0\to\infty$ on a subsequence then
+$q-md=D_0+O(1)$ by saturation, impossible as
+$D_0=o(q)$. Thus $D_0$ is bounded, completing
+this case.
+
+\paragraph{The other cases.}
+Fix these positive-limit $z$ lines, omitting their
+low prefixes from the remaining count. They form an ideal since line
 lengths are nonincreasing under decreasing a low
 tuple. More formally, if there are $s>0$ positive
 limits then the $s$ longest lines are separated
@@ -487,7 +534,9 @@ of the original size, so $d\ge q$ eventually.
 Apply the square-sum comparison to the remaining
 diagram by Lemma~\ref{compare}. The entire plane
 used above is available starting at the first
-$a$ not discarded on it. Since the cap now admits
+$a$ outside $E$ on it. All fixed lines have length
+larger than the remaining $q$, so every required
+fixed predecessor is supplied. Since the cap now admits
 a line of length $q$, at most one $z$ line and
 one $a$ line together contain $q-o(q)$ cells.
 
@@ -509,7 +558,12 @@ ideal $E$. Each such line is unique in its direction.
 
 Move the $D_*=o(q)$ remaining cells to the end of
 the long $a$ line if present, otherwise to the long
-$z$ line. In the latter case the cap permits this.
+$z$ line. In the latter case the cap permits this, since
+a remaining long $z$ line can occur only when
+the new $q$ is negligible relative to the original
+size. All fixed lines then have length at least $q$.
+An extension on the bottom $a$ line needs only
+the first point of each preceding fixed line.
 Every off-line cell has both $a,z=O(D_*+1)$.
 For the $z$ bound follow its own $z$ line, which
 meets the long perpendicular line at most once.
@@ -535,11 +589,92 @@ between coefficients $j+2$ and $j$ in
  qD_*=O(q+D_*^2+D_*+q^2D_*/k).
 \]
 Since $D_*=o(q)$ and $q=o(k)$ this forces
-$D_*=O(1)$. Adding back the discarded lines gives
-the stated count. The argument is uniform in
+$D_*=O(1)$. If $v<1$, the remaining positive
+proportion lies on one $a$ line up to the bounded
+exceptions, so at most $(j+1)+1$ lines are needed.
+If $v=1$, the case of $j+1$ discarded lines was
+finished separately above. Otherwise at most $j$
+were discarded, and the two further lines give
+at most $j+2$ in total. The argument is uniform in
 the sequential sense: an unbounded minimum number
 of exceptions would admit a sequence tending to
 infinity and contradict the subsequence just obtained.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{narrow}]
+Up to $O(1)$ cells we may use the rounded diagram,
+since the signed error $o(S)$ cannot cover a whole
+near cell or empty one, and in the other case there
+is just one partial cell. Use the same subsequences
+and limits as above. Write $q$ temporarily for the
+diagram size. The hypothesis leaves only two cases.
+\begin{enumerate}
+\item $v=1$ with $j$ positive $p_i$. Then $D_0\to
+\infty$ and the saturation argument gives $j$ lines
+of length $d-O(1)$ with $D_0=o(q)$ cells remaining.
+\item $v<1$ with $j+1$ positive $p_i$. Then
+$\rho\ge(2-v)/(j+1)>1/(j+1)$, and the limiting
+packing has $j$ parts of size $\rho$ and a last part
+$w=v-j\rho$ strictly between zero and $\rho$.
+The first $j$ prefixes form an ideal by the gap.
+The total deficiency of their lines from $d$ is
+$o(q)$. In fact it is bounded. Delete that many cells
+from the top of the last positive line and extend
+the first $j$ lines to $d$ in prefix order. The
+deletions are legal, since any strictly larger
+prefix has length $o(q)$, and these last-line
+heights are $(w+o(1))q$. All involved prefixes
+are bounded. For $l$ changes in each direction
+we have $\Delta Q\ge (\rho-w)ql/2$ eventually
+and $|\Delta P|+|\Delta I|=O(l)$. As in the
+saturation argument, \eqref{comparison} gives
+$l=O(1)$.
+\end{enumerate}
+In both cases $q^2=O(k)$ since $j\ge2$ and there
+are at least two positive $p_i$. Fix the first $j$
+lines and write $D$ for the remaining size, so
+$D=q-jd+O(1)\to\infty$. Passing to a subsequence
+we have $D/d\to x<1$. In the first case $x=0$,
+and in the second $x=1/\rho-j<1$.
+Thus every fixed line has more than $D$ points.
+The uncapped comparison after removal of fixed
+prefixes applies at size $D$. In particular the
+remaining diagram lies up to $O(1)$ exceptions on
+one line of each type, since just one line would
+contradict the hypothesis.
+
+Let the limiting fractions of these two lines be
+$\gamma$ in direction $a$ and $1-\gamma$ in
+direction $z$. Both are positive by the argument
+bounding $D_*$ above. In units $D^2/2$ the two
+moments tend to $\gamma^2,(1-\gamma)^2$.
+Compare separately to a single line of each type
+starting at the first available prefix on the plane.
+For the pure $a$ choice \eqref{comparison} gives
+\[
+ 2(j+2)\gamma(1-\gamma)\le 2j(1-\gamma).
+\]
+The other choice interchanges $\gamma$ and $1-\gamma$.
+Thus $2/(j+2)\le\gamma\le j/(j+2)$.
+
+It remains to bound $x$. Compare the entire diagram
+with a pure $a$ line in units $d^2/2$. The full
+moments tend to $\gamma^2 x^2$ and
+$j+(1-\gamma)^2x^2$, respectively, since the
+fixed prefixes are bounded. The pure $a$ inequality
+therefore reads
+\[
+ (j+x)^2\le\gamma^2x^2+(j+1)(j+(1-\gamma)^2x^2).
+\]
+On the allowed interval the convex function
+$\gamma^2+(j+1)(1-\gamma)^2-1$ is at most
+$j(j-2)/(j+2)$ by checking the endpoints.
+Thus $(1-x)^2\ge 4x^2/(j+2)$, proving
+$x\le\theta_j$. All conclusions hold along the
+original sequence by the subsequence criterion,
+using the $j$ longest $z$ lines as the fixed lines.
+Restoring the original full cells changes the counts
+by at most a bounded amount.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{algorithm}]
@@ -594,7 +729,7 @@ eventually, giving the time bound.
 \end{proof}
 
 \section{Checks}
-The script \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/checks/line_comparisons.py}{\texttt{line\_comparisons.py}} checks the two
+The script \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/line_comparisons.py}{\texttt{line\_comparisons.py}} checks the two
 superadditivity inequalities and the star bound for
 every pair of distinct sizes in the supplied table
 on $4\le w\le13$, $2\le j\le\lfloor w/2\rfloor$.
@@ -609,21 +744,47 @@ At ranks four through eight the same script constructs
 initial prefixes removed. It counts edges by the
 multiplicities of the $(r-1)$-sets and adds contacts
 with the complete family separately. All full scores
-agreed and all discarded-prefix errors satisfied the
-stated type of bound. The file
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/lean/LineComparisons.lean}{\texttt{LineComparisons.lean}} checks algebraic and
+agreed in the original tests. The discarded-prefix
+checks refer to the former proof of the comparison. The file
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/lean/LineComparisons.lean}{\texttt{LineComparisons.lean}} checks algebraic and
 inductive steps of the modulus argument, score
 identities and the limiting packing inequalities.
 The comparisons of arbitrary families and the
 structural limits are paper arguments.
 
+The local comparison in Section~3 and the reduction
+from $j+3$ to $j+2$ lines in this revision
+are outside the scope of the original Lean file.
+
+The program \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/saturation.py}{\texttt{saturation.py}} checks
+98,754 choices of a planar integer diagram, a cap
+and a number of leading lines, including 12,973
+cases with $0<t<D_0$ in the packing step.
+It tests the moment inequalities. It makes no
+assumption of optimality of the diagrams.
+The two-position encoding in Section~3 is also
+tested in \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/incidence.py}{\texttt{incidence.py}}.
+
+The program
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/axes.py}{\texttt{axes.py}}
+checks the saturation moves on diagrams with one to
+three low coordinates. Among 2,756 diagrams it checks
+5,016 moves deleting in maximal order and 166 moves
+deleting from the last selected line. For each move
+it checks the resulting ideal and the gain in $Q$.
+The file
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/lean/Saturation.lean}{\texttt{Saturation.lean}}
+checks the absorption step and the algebra giving
+the two length bounds and the inequality
+$4x^2\le(j+2)(1-x)^2$.
+
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.2.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -640,7 +801,5 @@ at rank four}, \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/re
 algorithm for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Common} R. Gounder and S. Schmidt, \emph{Common elements
 in optimal Johnson families}, \href{https://github.com/Kohze/kleitman-west-common-elements/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
-\bibitem{Sparse} R. Gounder and S. Schmidt, \emph{Exact rank reduction
-for sparse Johnson families}, \href{https://github.com/Kohze/kleitman-west-sparse-rank-reduction/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \end{thebibliography}
 \end{document}

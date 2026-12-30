@@ -1,25 +1,25 @@
 # Concentration on lines near complete Johnson families
 
 **Robin Gounder** (Vaionex Corporation) and **Samuel Schmidt** (Vaionex Corporation and Cornell University)  
-Research preprint · 30 December 2026 · [v1.1.0](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0) · [Correspondence](mailto:robin@vaionex.com)
+Research preprint · 30 December 2026 · [v1.2.0](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.2.0) · [Correspondence](mailto:robin@vaionex.com)
 
-[PDF](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families-source.zip)
+[PDF](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf) · [LaTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex) · [BibTeX](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families.bib) · [Download all files](https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families-source.zip)
 
-At every fixed rank the first diagram near a complete family is covered up to a bounded error by a bounded number of coordinate lines.
+Near a complete family, at most j + 2 coordinate lines cover the first diagram up to a bounded number of cells when j positions remain free. If j + 1 lines leave an unbounded error along a sequence, we give necessary constraints on the leading lengths and on the two remaining lines.
 
-This is an asymptotic result about shifted optimizers under the stated complete-family hypothesis. The search guarantee has no effective starting dimension.
+The result assumes a shifted optimum containing the stated complete family and the size conditions in Theorem 1. Whether all j + 2 lines are ever necessary remains open here.
 
-## Changes in v1.1.0
+## Changes in v1.2.0
 
-Pins the papers used in the first refinement to their revised editions. [Previous edition](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0).
+Reduces the line count from j + 3 to j + 2. A saturation argument restricts when the last line could be needed, and direct exchange counting handles the distant remainder. [Previous edition](https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0).
 
 ## Formal checks
 
-The checks cover the induction for full stars, score identities and the limiting packing inequalities. Structural limits and the exterior comparison are on paper.
+The formal checks cover full stars, score identities, packing inequalities, absorption and the final length bounds. The comparison of families and the limiting arguments are on paper.
 
-[LineComparisons.lean](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/lean/LineComparisons.lean) (15)
+[LineComparisons.lean](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/lean/LineComparisons.lean) (15) · [Saturation.lean](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/lean/Saturation.lean) (5)
 
-The [Lean log](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/lean.txt) records 15 axiom reports, module source hashes and the kernel replay. The formalized declarations cover selected steps.
+The [Lean log](https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/lean.txt) records 20 axiom reports, module source hashes and kernel replay. The main theorems rely on the written proofs.
 
 ## Reproduce the checks
 
@@ -30,6 +30,20 @@ python -B checks/line_comparisons.py
 ```
 
 The program checks the boundary modulus on supplied tables through dimension thirteen and recounts the edges in examples with and without discarded prefixes. The supplied tables are inputs to this test.
+
+### New numerical checks
+
+These scripts test planar packing, saturation with several low coordinates and the encoding of exchanges. The finite examples test feasibility and arithmetic without assuming optimality.
+
+Run from the top of a fresh source copy. These programs use the Python standard library. The expected JSON results are in [evidence](https://github.com/Kohze/kleitman-west-line-concentration/tree/v1.2.0/evidence).
+
+```text
+python -B checks/saturation.py
+python -B checks/axes.py
+python -B checks/incidence.py
+```
+
+### Kernel replay
 
 To repeat the kernel replay, use Lean 4.34.1 with a [built Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) including dependencies in .lake/packages. The optional argument `--prefix` accepts the Lean installation directory containing bin.
 

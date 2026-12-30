@@ -15,8 +15,8 @@
     }
   ],
   "date": "2026-12-30",
-  "abstract": "At every fixed rank the first diagram near a complete family is covered up to a bounded error by a bounded number of coordinate lines.",
-  "scope": "This is an asymptotic result about shifted optimizers under the stated complete-family hypothesis. The search guarantee has no effective starting dimension.",
+  "abstract": "Near a complete family, at most j + 2 coordinate lines cover the first diagram up to a bounded number of cells when j positions remain free. If j + 1 lines leave an unbounded error along a sequence, we give necessary constraints on the leading lengths and on the two remaining lines.",
+  "scope": "The result assumes a shifted optimum containing the stated complete family and the size conditions in Theorem 1. Whether all j + 2 lines are ever necessary remains open here.",
   "keywords": [
     "Johnson graph",
     "Kleitman–West problem",
@@ -24,42 +24,50 @@
     "line concentration",
     "edge isoperimetry"
   ],
-  "pages": 7,
+  "pages": 9,
   "pdf": {
     "path": "Concentration-on-Lines-Near-Complete-Johnson-Families.pdf",
-    "sha256": "13b81fee3a1caac9c88e4b19232b3ca08aeea1479b01223f4022e3ccfef86628",
-    "bytes": 235839
+    "sha256": "ab1e9860684b461c14298c8348b3061d014adfd74e98a1564206cf07fd1251b8",
+    "bytes": 253161
   },
   "tex": {
     "path": "Concentration-on-Lines-Near-Complete-Johnson-Families.tex",
-    "sha256": "e02dd214d970abdd2f1cfe5513a957dc90a0ef5bd2cc258d68df77e52b35edc5",
-    "bytes": 27685
+    "sha256": "96cb1d90ff7be2264080aeee8b911b1fa631c215bd7dc06b0f2f6be4f1075a5f",
+    "bytes": 33506
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.1.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-line-concentration/releases/download/v1.2.0/Concentration-on-Lines-Near-Complete-Johnson-Families.tex",
   "repository": "https://github.com/Kohze/kleitman-west-line-concentration",
-  "source_directory": "https://github.com/Kohze/kleitman-west-line-concentration/tree/v1.1.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-line-concentration/tree/v1.2.0/",
   "citation": "Concentration-on-Lines-Near-Complete-Johnson-Families.bib",
-  "release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0",
-  "version": "v1.1.0",
+  "release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.2.0",
+  "version": "v1.2.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
-  "formal_scope": "The checks cover the induction for full stars, score identities and the limiting packing inequalities. Structural limits and the exterior comparison are on paper.",
+  "formal_scope": "The formal checks cover full stars, score identities, packing inequalities, absorption and the final length bounds. The comparison of families and the limiting arguments are on paper.",
   "declarations": {
-    "LineComparisons": 15
+    "LineComparisons": 15,
+    "Saturation": 5
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/lean/LineComparisons.lean"
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/lean/LineComparisons.lean",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/lean/Saturation.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/checks/line_comparisons.py"
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/line_comparisons.py",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/saturation.py",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/axes.py",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/checks/incidence.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/lean.txt",
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/line-comparisons.json",
-    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.1.0/evidence/maxima_through_13.csv"
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/axes.json",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/incidence.json",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/line-comparisons.json",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/maxima_through_13.csv",
+    "https://github.com/Kohze/kleitman-west-line-concentration/blob/v1.2.0/evidence/saturation.json"
   ],
-  "changes": "Pins the papers used in the first refinement to their revised editions.",
-  "previous_release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.0.0"
+  "changes": "Reduces the line count from j + 3 to j + 2. A saturation argument restricts when the last line could be needed, and direct exchange counting handles the distant remainder.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0"
 }
